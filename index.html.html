@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Farha! (Revised English)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap'); /* A nice script font for highlights */
+
+        /* Color Configuration: Light Purple Dominant Palette */
+        :root {
+            --light-purple-bg: #f3f0ff; /* Very Light Lavender for body/inside */
+            --mid-purple: #c5b3e1;      /* Soft Lavender for card front */
+            --dark-purple: #7b4f9a;     /* Deep Purple for text/highlights/borders */
+            --white-paper: #ffffff;     /* Letter paper color */
+            --accent-gold: #ffd700;     /* Gold for highlights */
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-purple-bg); /* Dominant Light Purple background */
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            transition: background-color 0.5s;
+        }
+
+        .header-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5em; 
+            color: var(--dark-purple); 
+            text-shadow: 4px 4px var(--white-paper);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+
+        .card-container {
+            position: relative;
+            width: 90%;
+            max-width: 750px; /* Increased size */
+            min-height: 550px; /* Increased size */
+            perspective: 1000px;
+            margin-top: 20px;
+        }
+
+        .birthday-card {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); 
+            border-radius: 20px; 
+        }
+
+        .card-container:hover .birthday-card {
+            transform: rotateY(180deg); 
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Front Card - Envelope Look */
+        .card-front {
+            background-color: var(--mid-purple); 
+            color: var(--white-paper);
+            font-size: 1.8em;
+            cursor: pointer;
+            border: 8px solid var(--dark-purple);
+            text-shadow: 2px 2px #333;
+            /* Decorative pattern */
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+        }
+
+        .card-front p {
+            margin: 5px 0;
+            font-weight: bold;
+            font-size: 1.5em;
+            letter-spacing: 1px;
+        }
+
+        .card-front .icon {
+            font-size: 2.5em;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Opened Card / Back - The Letter Box */
+        .card-back {
+            background-color: var(--light-purple-bg); 
+            color: var(--text-color);
+            transform: rotateY(180deg);
+            border: 10px solid var(--dark-purple); /* Thick letter box border */
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2); /* Inner shadow for depth */
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        /* The White Letter Paper */
+        .letter-paper {
+            background-color: var(--white-paper);
+            padding: 35px;
+            border-radius: 15px; 
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            overflow-y: auto; 
+            max-height: calc(100% - 60px); 
+            line-height: 1.6;
+        }
+
+        /* Letter Content Styling */
+        .letter-content {
+            font-size: 1.1em;
+            font-family: 'Open Sans', sans-serif; 
+            white-space: pre-wrap; 
+            color: #444;
+            text-align: justify;
+        }
+
+        .letter-content b, .letter-content strong {
+            color: var(--dark-purple);
+            font-weight: 700;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: var(--dark-purple);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .date {
+            margin-bottom: 20px;
+            text-align: right; 
+            font-size: 0.9em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header-message">🥳 Happy Birthday, Farha! 🎈</h1>
+
+    <div class="card-container">
+        <div class="birthday-card">
+            
+            <div class="card-front">
+                <p class="icon">🎁</p>
+                <p>💌 A Special Gift</p>
+                <p>Just for You, Farha... 💌</p>
+                <br>
+                <p style="font-size: 0.8em; font-weight: normal;">(Hover Here to Open)</p>
+            </div>
+
+            <div class="card-back">
+                <div class="letter-paper">
+                    <div class="date">December 14, 2025</div>
+                    
+                    <div class="letter-content">
+                        Dear Farha,
+                        
+                        It’s your birthday today! I sincerely wish you many happy days filled with joy and love.
+                        
+                        How quickly those **two years** we spent together passed! A lot of laughter, mischief, and small disagreements were part of that good old time. However, what I love to remember the most are the memories from our **final days together**. The dreams we shared, the exam season stresses, and those beautiful moments where we were each other's pillar of support had a special kind of beauty.
+                        
+                        Our friendship runs deep. Deeper than words can express! Sometimes, when I felt very sad, your silent presence beside me, without even uttering a word of comfort, was a great source of courage. That is what true friendship is.
+                        
+                        Honestly, **every good day** you were with me are the best memories of my life. Thank you so much for being more than just a friend—for laughing with me in my joy and standing shoulder-to-shoulder with me in my sorrow.
+                        
+                        As you step into a new year, may only good things happen in your life. May all your wishes and dreams come true.
+                        
+                        May this friendship last for many more years to come.
+                        
+                        With lots of love,
+Nidha ❤️‍🩹
+                    </div>
+                    
+                    <div class="signature">
+                        Your Own Friend
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
